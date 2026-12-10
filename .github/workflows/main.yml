@@ -51,7 +51,7 @@ jobs:
         with:
           terraform_version: 1.16.6
           terraform_wrapper: false
-      - name: Autenticación OCI
+      - name: Autenticacion OCI
         env:
           OCI_PRIVATE_KEY_PEM: ${{ secrets.OCI_PRIVATE_KEY_PEM }}
         run: |
@@ -62,7 +62,7 @@ jobs:
           printf '[DEFAULT]\nuser=%s\nfingerprint=%s\ntenancy=%s\nregion=%s\nkey_file=%s\n' "$OCI_USER_OCID" "$OCI_FINGERPRINT" "$OCI_TENANCY_OCID" "$OCI_REGION" "$RUNNER_TEMP/oci.pem" > "$HOME/.oci/config"
       - run: terraform init -input=false && terraform fmt -check && terraform validate
       - run: terraform plan -input=false -out=tfplan
-      - name: Impedir destrucción automática
+      - name: Impedir destruccion automatica
         run: |
           if terraform show -json tfplan | jq -e '[.resource_changes[]? | select(.change.actions | index("delete"))] | length > 0' >/dev/null; then exit 1; fi
       - run: terraform apply -input=false -auto-approve tfplan
@@ -84,7 +84,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install oci==2.192.0
-      - name: Autenticación OCI
+      - name: Autenticacion OCI
         env:
           OCI_PRIVATE_KEY_PEM: ${{ secrets.OCI_PRIVATE_KEY_PEM }}
         run: |

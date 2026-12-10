@@ -8,6 +8,6 @@ mkdir -p /opt/finaloci
 curl -fsSL "https://raw.githubusercontent.com/retr0max309/finalOci/${commit}/compose.yml" -o /opt/finaloci/compose.yml
 cd /opt/finaloci
 IMAGE_TAG="sha-${commit}" docker compose -f compose.yml pull
-IMAGE_TAG="sha-${commit}" docker compose -f compose.yml up -d --no-build
-curl --fail --retry 12 --retry-delay 5 http://127.0.0.1/ >/dev/null
+IMAGE_TAG="sha-${commit}" docker compose -f compose.yml up -d --no-build --wait
+curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 5 http://127.0.0.1/ >/dev/null
 echo "Deployed sha-${commit}"
