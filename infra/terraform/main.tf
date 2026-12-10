@@ -62,7 +62,11 @@ resource "oci_core_instance" "main" {
   compartment_id      = var.tenancy_ocid
   availability_domain = data.oci_identity_availability_domain.ad1.name
   display_name        = "finalOci"
-  shape               = "VM.Standard.E2.2"
+  shape               = "VM.Standard.E3.Flex"
+  shape_config {
+    ocpus         = 1
+    memory_in_gbs = 8
+  }
   source_details {
     source_type             = "image"
     source_id               = var.image_ocid
