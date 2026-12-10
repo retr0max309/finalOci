@@ -1,0 +1,4 @@
+#cloud-config
+package_update: true
+runcmd:
+  - [bash, -lc, "curl -fsSL https://raw.githubusercontent.com/retr0max309/finalOci/main/scripts/setup-vm.sh -o /tmp/finaloci-setup.sh && bash /tmp/finaloci-setup.sh"]

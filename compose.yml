@@ -1,0 +1,7 @@
+services:
+  web:
+    image: retr0max309/finaloci:${IMAGE_TAG:-latest}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:80"
