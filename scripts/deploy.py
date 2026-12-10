@@ -16,13 +16,7 @@ client = oci.compute_instance_agent.ComputeInstanceAgentClient(config)
 model = oci.compute_instance_agent.models
 script = f'''#!/usr/bin/env bash
 set -euo pipefail
-until docker info >/dev/null 2>&1; do sleep 5; done
-mkdir -p /opt/finaloci
-curl -fsSL https://raw.githubusercontent.com/retr0max309/finalOci/{commit}/compose.yml -o /opt/finaloci/compose.yml
-cd /opt/finaloci
-IMAGE_TAG=sha-{commit} docker compose -f compose.yml pull
-IMAGE_TAG=sha-{commit} docker compose -f compose.yml up -d --no-build
-curl --fail --retry 12 --retry-delay 5 http://127.0.0.1/
+sudo -n /usr/local/sbin/finaloci-release {commit}
 '''
 details = model.CreateInstanceAgentCommandDetails(
     compartment_id=config["tenancy"], execution_time_out_in_seconds=1800,
